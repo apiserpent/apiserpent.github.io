@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serpent API for Developers: SDKs, MCP Server, Examples and Free Tools</title>
+<meta name="description" content="Everything open source from Serpent API in one place: Python, Node.js and PHP SDKs, the MCP server, the OpenAPI spec, code examples and free Google search tools.">
+<link rel="canonical" href="https://apiserpent.github.io/">
+<meta property="og:title" content="Serpent API for Developers">
+<meta property="og:description" content="SDKs, MCP server, OpenAPI spec, code examples and free Google search tools.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://apiserpent.github.io/">
+<style>
+  :root { --bg:#0b1512; --panel:#12211c; --line:#22382f; --text:#e8f1ed; --muted:#9db3a9; --accent:#2fb89a; --accent-ink:#06231c; --field:#07100d; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); line-height:1.65;
+         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  header.top { display:flex; justify-content:space-between; align-items:center; padding:18px 0; }
+  .brand { font-weight:700; font-size:20px; color:var(--text); text-decoration:none; }
+  nav a { margin-left:20px; color:var(--muted); text-decoration:none; font-size:15px; }
+  nav a:hover { color:var(--text); }
+  .hero { padding: 40px 0 28px; }
+  h1 { font-size: clamp(28px, 4.5vw, 40px); line-height:1.2; margin:0 0 14px; text-wrap: balance; }
+  .sub { color:var(--muted); font-size:18px; max-width:760px; margin:0; }
+  section { padding: 36px 0; border-top:1px solid var(--line); }
+  h2 { font-size:24px; margin:0 0 16px; }
+  h3 { font-size:17px; margin:0 0 6px; }
+  .tool { display:grid; gap:22px; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items:start; padding-bottom:40px; }
+  @media (max-width: 860px) { .tool { grid-template-columns: 1fr; } }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:20px; }
+  fieldset { border:0; padding:0; margin:0 0 18px; }
+  legend { font-weight:600; padding:0; margin-bottom:10px; color:var(--text); }
+  .row { display:grid; gap:12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
+  label { display:block; font-size:14px; color:var(--muted); margin-bottom:12px; }
+  label span { display:block; margin-bottom:5px; }
+  input[type=text], select { width:100%; padding:10px 12px; border-radius:8px; border:1px solid var(--line);
+         background:var(--field); color:var(--text); font-size:15px; font-family:inherit; }
+  input[type=text]:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .checks { display:flex; flex-wrap:wrap; gap:8px 18px; }
+  .checks label { display:flex; align-items:center; gap:8px; margin:0; color:var(--text); font-size:14px; }
+  .hint { color:var(--muted); font-size:13px; margin:-6px 0 12px; }
+  .out h3 { margin-top:0; }
+  .outbox { background:var(--field); border:1px solid var(--line); border-radius:10px; padding:12px 14px; font-size:13.5px;
+         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap:anywhere; white-space:pre-wrap; min-height:48px; margin:0 0 10px; }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:22px; }
+  button, .btn { display:inline-block; padding:9px 16px; border-radius:8px; font-weight:600; font-size:14px; cursor:pointer; text-decoration:none; font-family:inherit; }
+  button.primary, .btn.primary { background:var(--accent); color:var(--accent-ink); border:1px solid var(--accent); }
+  button.ghost, .btn.ghost { background:transparent; color:var(--text); border:1px solid var(--line); }
+  .tabs { display:flex; gap:6px; margin-bottom:8px; }
+  .tab { padding:5px 12px; font-size:13px; background:transparent; color:var(--muted); border:1px solid var(--line); }
+  .tab[aria-pressed="true"] { color:var(--accent-ink); background:var(--accent); border-color:var(--accent); }
+  .cta { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:26px; display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:space-between; }
+  .cta h2 { margin:0 0 6px; }
+  .cta p { margin:0; color:var(--muted); max-width:560px; }
+  .status { color:var(--muted); font-size:13px; min-height:18px; }
+  .tablewrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; min-width:520px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; font-size:15px; }
+  th { color:var(--muted); font-weight:600; font-size:14px; }
+  td code, p code, li code { background:var(--field); border:1px solid var(--line); border-radius:5px; padding:1px 6px; font-size:13.5px;
+         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  details { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 18px; margin-bottom:12px; }
+  summary { cursor:pointer; font-weight:600; }
+  details p { color:var(--muted); margin:10px 0 0; }
+  p.body { color:var(--muted); max-width:820px; }
+  footer { border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); font-size:14px; text-align:center; }
+  .tiles { display:grid; gap:14px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); margin-top:18px; }
+  .tile { display:flex; flex-direction:column; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px; text-decoration:none; color:var(--text); }
+  .tile:hover { border-color:var(--accent); }
+  .tile p { color:var(--muted); font-size:14.5px; margin:0 0 14px; flex:1; }
+  .tile span { color:var(--accent); font-size:14px; font-weight:600; }
+  .brand { white-space:nowrap; }
+  .hero .actions { margin:22px 0 0; }
+  .quick { display:grid; gap:22px; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items:start; }
+  @media (max-width: 800px) { .quick { grid-template-columns: 1fr; } }
+  .quick ul { color:var(--muted); padding-left:20px; margin:0; }
+  .quick li { margin-bottom:8px; }
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "CollectionPage",
+ "name": "Serpent API for developers",
+ "url": "https://apiserpent.github.io/",
+ "description": "SDKs, MCP server, OpenAPI spec, code examples and free tools for Serpent API.",
+ "publisher": {
+  "@type": "Organization",
+  "name": "Serpent API",
+  "url": "https://apiserpent.com/",
+  "sameAs": [
+   "https://github.com/apiserpent"
+  ]
+ }
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="https://apiserpent.com/?utm_source=github-pages&amp;utm_medium=developer-hub">Serpent API</a>
+  <nav>
+    <a href="https://apiserpent.com/docs?utm_source=github-pages&amp;utm_medium=developer-hub">Docs</a>
+    <a href="https://github.com/apiserpent">GitHub</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Serpent API for developers</h1>
+  <p class="sub">Search engine results as JSON, plus AI citation tracking. This page collects everything we publish in the open: SDKs, the MCP server, the OpenAPI spec, code examples and free tools.</p>
+  <div class="actions"><a class="btn primary" href="https://apiserpent.com/?utm_source=github-pages&amp;utm_medium=developer-hub">Get a free API key</a><a class="btn ghost" href="https://apiserpent.com/docs?utm_source=github-pages&amp;utm_medium=developer-hub">Read the docs</a></div>
+</div>
+
+<section>
+  <h2>First request</h2>
+  <div class="quick">
+    <pre class="outbox" style="margin:0">curl "https://apiserpent.com/api/search?q=coffee+shops&amp;country=us" \
+  -H "X-API-Key: YOUR_API_KEY"</pre>
+    <ul>
+      <li>The key goes in the <code>X-API-Key</code> header.</li>
+      <li>A new account includes 10 free API calls.</li>
+      <li>Pay as you go after that. There is no subscription.</li>
+    </ul>
+  </div>
+</section>
+
+<section><h2>Free tools and references</h2><p class="body">No account needed. They run in the browser.</p><div class="tiles"><a class="tile" href="https://apiserpent.github.io/google-search-url-builder/"><h3>Google Search URL Builder and UULE Generator</h3><p>Build a Google search URL with country, language, date range, operators and an exact location.</p><span>Open the tool &rarr;</span></a><a class="tile" href="https://apiserpent.github.io/google-search-parameters/"><h3>Google Search URL Parameters</h3><p>Searchable reference for gl, hl, uule, udm, tbs and the rest, with status and example values.</p><span>Open the reference &rarr;</span></a></div></section>
+<section><h2>SDKs</h2><p class="body">Official client libraries.</p><div class="tiles"><a class="tile" href="https://github.com/apiserpent/apiserpent-python"><h3>Python SDK</h3><p>pip install serpent-api</p><span>Repository &rarr;</span></a><a class="tile" href="https://github.com/apiserpent/apiserpent-node"><h3>Node.js SDK</h3><p>npm install apiserpent</p><span>Repository &rarr;</span></a><a class="tile" href="https://github.com/apiserpent/apiserpent-php"><h3>PHP SDK</h3><p>Client library for PHP projects.</p><span>Repository &rarr;</span></a></div></section>
+<section><h2>AI agents and API tooling</h2><p class="body">Plug search into an agent, or generate your own client.</p><div class="tiles"><a class="tile" href="https://github.com/apiserpent/apiserpent-mcp"><h3>MCP server</h3><p>Gives Claude, Cursor and other MCP clients live search results. Listed in the official MCP Registry.</p><span>Repository &rarr;</span></a><a class="tile" href="https://github.com/apiserpent/ai-agent-search-tool"><h3>AI agent search tool</h3><p>Connect LangChain, OpenAI or Claude agents to live search results.</p><span>Repository &rarr;</span></a><a class="tile" href="https://github.com/apiserpent/apiserpent-openapi"><h3>OpenAPI 3.1 specification</h3><p>Import into Postman, Insomnia or a code generator.</p><span>Repository &rarr;</span></a><a class="tile" href="https://github.com/apiserpent/apiserpent-postman"><h3>Postman collection</h3><p>Import the collection, set your key and start sending requests.</p><span>Repository &rarr;</span></a></div></section>
+<section><h2>Guides and examples</h2><p class="body">Working code you can copy.</p><div class="tiles"><a class="tile" href="https://github.com/apiserpent/serpent-api-cookbook"><h3>Cookbook</h3><p>Copy-paste recipes in cURL, Python and Node.js.</p><span>Repository &rarr;</span></a><a class="tile" href="https://github.com/apiserpent/build-a-rank-tracker"><h3>Build a rank tracker</h3><p>A lightweight Python rank tracker that exports ranking history to CSV.</p><span>Repository &rarr;</span></a><a class="tile" href="https://github.com/apiserpent/youtube-transcript-api-examples"><h3>YouTube transcripts</h3><p>Transcript of any video as timed segments or plain text.</p><span>Repository &rarr;</span></a><a class="tile" href="https://github.com/apiserpent/amazon-offers-api"><h3>Amazon offers</h3><p>Every seller offer for an ASIN.</p><span>Repository &rarr;</span></a><a class="tile" href="https://github.com/apiserpent/google-ads-transparency-api"><h3>Google Ads Transparency</h3><p>Ads an advertiser is running on Google.</p><span>Repository &rarr;</span></a><a class="tile" href="https://github.com/apiserpent/airbnb-search-api"><h3>Airbnb search</h3><p>Listings, prices and ratings.</p><span>Repository &rarr;</span></a><a class="tile" href="https://github.com/apiserpent/aliexpress-search-api"><h3>AliExpress search</h3><p>Product search results.</p><span>Repository &rarr;</span></a><a class="tile" href="https://github.com/apiserpent/substack-posts-api"><h3>Substack posts</h3><p>Posts from any publication.</p><span>Repository &rarr;</span></a><a class="tile" href="https://github.com/apiserpent/telegram-channel-api"><h3>Telegram channels</h3><p>Posts from public channels.</p><span>Repository &rarr;</span></a><a class="tile" href="https://github.com/apiserpent/threads-profile-api"><h3>Threads profiles</h3><p>Profiles and posts.</p><span>Repository &rarr;</span></a></div></section>
+
+<footer>
+  <a href="https://apiserpent.com/?utm_source=github-pages&amp;utm_medium=developer-hub">apiserpent.com</a> &nbsp;·&nbsp; <a href="https://apiserpent.com/docs?utm_source=github-pages&amp;utm_medium=developer-hub">Docs</a> &nbsp;·&nbsp; <a href="https://github.com/apiserpent">GitHub</a>
+</footer>
+</div>
+</body>
+</html>
